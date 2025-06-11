@@ -1,16 +1,26 @@
-# Sound track model
+# Soundtrack model
+
+Predict continuous **valence** and **arousal** scores using audio features extracted from audio files using Random Forests.
+
+---
 
 ## Model description
 
+We train two separate models, one for **valence** (positivity) and one for **arousal** (energy), on audio features extracted from the [DEAM dataset](https://www.kaggle.com/datasets/imsparsh/deam-mediaeval-dataset-emotional-analysis-in-music).
+
 
 ## How this model was trained
 
-- input data
-- output data
-- performance
+Input data: [DEAM dataset](https://www.kaggle.com/datasets/imsparsh/deam-mediaeval-dataset-emotional-analysis-in-music)
+The input data consists of V/A (Valence-Arousal) pairs for audio clips, recorded in 0.5-second intervals, starting 15 seconds after the original music file and continuously providing V/A pairs every 0.5 seconds until 45 seconds have been reached, for a total of 60 V/A pairs per MP3 file. Using the Python library librosa, music features were extracted from the original mp3 file and assigned to each time interval of V/A pairs. Finally, the random forest model was trained using the music features and V/A pairs at each time interval.
 
-## How this model was trained
+Currently, the model can output a single V/A pair for each time interval and corresponding music features uploaded. We are working on ways to streamline this process for ease of use. 
 
-- input data
-- output data
-- performance
+## Current Performance 
+
+These are our current model benchmarks. Further optimizing, testing, and statistical analysis will be performed.
+
+**Current benchmarks**  
+- Valence MSE: 0.0275, \(R^2\): 0.4996  
+- Arousal MSE: 0.0282, \(R^2\): 0.6524  
+
