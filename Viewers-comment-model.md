@@ -47,7 +47,7 @@ The Viewers Comment Model is a **two-stage sentiment classifier** designed to pr
 ### Stage 2: Random Forest on Aggregated Sentiment Counts
 
 - **Input data**:  
-  `trainingimproved.csv` generated from stage 1 model, correlates a movie sentiment with an array of numbers that show how many comments of a certain emotion label exists within the top 30 most liked comments. 
+  `trainingimproved.csv` contains 100 data points and is generated from stage 1 model. It correlates a movie sentiment with an array of numbers that show how many comments of a certain emotion label exists within the top 30 most liked comments. 
   - Columns: `Count_0` to `Count_4` (number of each sentiment type from 30 comments)  
   - `Actual Sentiment`: final label for each video
 
