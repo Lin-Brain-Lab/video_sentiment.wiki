@@ -21,6 +21,7 @@ Currently, the model can output a single V/A pair for each time interval and cor
 Valence and Arousal are on a scale of -1 to 1. Further optimizing, testing, and statistical analysis will be performed.
 
 **Current benchmarks**  
-- Valence MSE: 0.0275, \(R^2\): 0.4996  
-- Arousal MSE: 0.0282, \(R^2\): 0.6524  
+- Valence MSE: 0.0275, (R²: 0.4996)  
+- Arousal MSE: 0.0282, (R²: 0.6524)
+
 
