@@ -5,10 +5,10 @@
 We are using an **SBERT-powered One-vs-Rest sentiment classification model** designed for sentence-level emotion recognition from dialogue transcripts. This approach combines **semantic embeddings**, **SMOTE for class balancing**, **XGBoost classifiers**, and **logit-based class bias adjustments** to handle extreme class imbalance and maximize both overall and per-class performance.
 
 **Key Features:**
-- ✅ Sentence-BERT (SBERT) for semantic embeddings
-- ✅ SMOTE oversampling for underrepresented emotion classes (1, 2, 3, 5, 6)
-- ✅ One-vs-Rest strategy using XGBoost with calibrated probabilities
-- ✅ Logit scaling to adjust confidence in rare classes at prediction time
+- Sentence-BERT (SBERT) for semantic embeddings
+- SMOTE oversampling for underrepresented emotion classes (1, 2, 3, 5, 6)
+- One-vs-Rest strategy using XGBoost with calibrated probabilities
+- Logit scaling to adjust confidence in rare classes at prediction time
 
 ---
 
@@ -16,7 +16,8 @@ We are using an **SBERT-powered One-vs-Rest sentiment classification model** des
 
 ### Input Data
 
-- `dd_train_best.csv` and `dd_test_best.csv`
+- `dd_train_best.csv` and `dd_test_best.csv` extracted from the Daily Dialogue (https://www.kaggle.com/datasets/thedevastator/dailydialog-unlock-the-conversation-potential-in) dataset. 
+- Dialogues of all "0" emotions were removed from the dataset to mqaintain class balance.
 - Columns used:
   - `"dialog"` – List of dialogue turns per scene (as stringified list)
   - `"emotion"` – List of emotion labels (0–6) matching the dialogue turns
@@ -25,6 +26,7 @@ We are using an **SBERT-powered One-vs-Rest sentiment classification model** des
 
 - Removed rows with all-zero emotion labels
 - Cleaned punctuation and whitespace
+- Annotated different sentence changes within a dialogue
 - Flattened each dialogue into sentence-level data
 - Applied SMOTE on minority classes before training
 
@@ -61,5 +63,6 @@ We are using an **SBERT-powered One-vs-Rest sentiment classification model** des
 - 📊 **Weighted F1-score**: `0.75`
 
 > The model significantly improves the performance of minority classes while preserving high accuracy on the majority class (0: Neutral).
+> We acknowledge the poor F1-scores for the classes and are currently working towards a fix experimenting with other sampling techniques to finetune the model further. 
 
 ---
