@@ -17,6 +17,7 @@ We are using an **SBERT-powered One-vs-Rest sentiment classification model** des
 ### Input Data
 
 - `dd_train_best.csv` and `dd_test_best.csv` extracted from the Daily Dialogue (https://www.kaggle.com/datasets/thedevastator/dailydialog-unlock-the-conversation-potential-in) dataset. 
+- Dataset contains 43,000 sentences for training and 4,300 for testing.
 - Dialogues of all "0" emotions were removed from the dataset to mqaintain class balance.
 - Columns used:
   - `"dialog"` – List of dialogue turns per scene (as stringified list)
@@ -58,11 +59,12 @@ We are using an **SBERT-powered One-vs-Rest sentiment classification model** des
 | 6     | 0.71      | 0.12   | 0.20     | 102     |
 
 **Summary:**
-- 🎯 **Overall accuracy**: `78%`
+- 🎯 **Overall accuracy**: `78%` over ~4,300 sentences. 
 - 📊 **Macro F1-score**: `0.40`
 - 📊 **Weighted F1-score**: `0.75`
 
 > The model significantly improves the performance of minority classes while preserving high accuracy on the majority class (0: Neutral).
 > We acknowledge the poor F1-scores for the classes and are currently working towards a fix experimenting with other sampling techniques to finetune the model further. 
+> We are in progress of developing testable movie transcripts to feed into the model so we can manually test for accuracy. 
 
 ---
